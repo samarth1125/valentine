@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ameesha ❤️ Samarth</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    position: relative;
+}
+
+button {
+    font-size: 1.5em;
+    padding: 15px 35px;
+    margin: 10px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #28a745;
+    color: white;
+}
+
+#noBtn {
+    background-color: #dc3545;
+    color: white;
+    position: absolute;
+}
+
+#message {
+    font-size: 2em;
+    margin-top: 30px;
+    display: none;
+}
+
+/* Heart & Confetti Styles */
+.heart, .confetti {
+    position: absolute;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.heart-fullscreen {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    font-size: 200px;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: heartPop 1s forwards;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity:1; }
+    to { transform: translateY(-10vh); opacity:0; }
+}
+
+@keyframes heartPop {
+    0% { transform: translate(-50%, -50%) scale(0); opacity:0; }
+    50% { transform: translate(-50%, -50%) scale(1.2); opacity:1; }
+    100% { transform: translate(-50%, -50%) scale(1); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ameesha, will you be my Valentine? ❤️</h1>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="message">
+    Ameesha ❤️<br>
+    You just made Samarth the happiest man alive 🥰<br>
+    I love you endlessly 💕
+</div>
+
+<!-- YouTube Autoplay -->
+<iframe id="ytplayer" type="text/html" width="0" height="0"
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+// Move the "No" button around
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+});
+
+// Yes button click triggers hearts, confetti, full screen heart, and message
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+    startHearts();
+    startConfetti();
+    showFullScreenHeart();
+});
+
+// Floating hearts
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }, 300);
+}
+
+// Confetti
+function startConfetti() {
+    setInterval(() => {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.innerHTML = "🎉";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.fontSize = Math.random() * 30 + 20 + "px";
+        document.body.appendChild(confetti);
+        setTimeout(() => { confetti.remove(); }, 4000);
+    }, 200);
+}
+
+// Full screen heart
+function showFullScreenHeart() {
+    const bigHeart = document.createElement("div");
+    bigHeart.classList.add("heart-fullscreen");
+    bigHeart.innerHTML = "❤️";
+    document.body.appendChild(bigHeart);
+    setTimeout(() => { bigHeart.remove(); }, 1000);
+}
+</script>
+
+</body>
+</html>
